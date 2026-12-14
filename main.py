@@ -1,33 +1,44 @@
-"""Write the single-line entry to /output/entry.txt (fallback ./output/entry.txt)."""
+"""Emit one short plea spoken by a phone clinging to its last charge."""
+
 from pathlib import Path
 
-LINE = "I'm at 3%, gasping, and you're watching a 47-minute video titled 'Why Your Battery Dies So Fast.'"
+LINE = (
+    "Three percent left and fading: skip the sunset video, hero — "
+    "find me a charger before I blink out."
+)
 MAX_CHARS = 200
 MAX_WORDS = 25
 
 
-def validate(line: str) -> None:
-    """Enforce the brief gate: one line, 1-200 chars, at most 25 words."""
-    if not line or "\n" in line or "\r" in line:
-        raise ValueError("entry must be a single non-empty line")
-    if not 1 <= len(line) <= MAX_CHARS:
-        raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(line)}")
-    if len(line.split()) > MAX_WORDS:
-        raise ValueError(f"line exceeds {MAX_WORDS} words, got {len(line.split())}")
+def check_entry(text):
+    """Reject anything outside the size limits for this entry."""
+    words = text.split()
+    if len(text) < 1 or len(text) > MAX_CHARS:
+        raise ValueError(f"character count outside 1..{MAX_CHARS}")
+    if len(words) > MAX_WORDS:
+        raise ValueError(f"more than {MAX_WORDS} words")
+    if "\n" in text or "\r" in text:
+        raise ValueError("must stay on one line")
 
 
-def main() -> None:
-    validate(LINE)
-    try:
-        out = Path("/output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(LINE + "\n", encoding="utf-8")
-    except OSError:
-        out = Path("output/entry.txt")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(LINE + "\n", encoding="utf-8")
+def save(text):
+    """Prefer the shared output folder, otherwise keep a local copy."""
+    for folder in (Path("/output"), Path("./output")):
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            target = folder / "entry.txt"
+            target.write_text(text + "\n", encoding="utf-8")
+            return target
+        except OSError:
+            continue
+    raise OSError("no writable output folder found")
+
+
+def run():
+    check_entry(LINE)
+    save(LINE)
     print(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    run()

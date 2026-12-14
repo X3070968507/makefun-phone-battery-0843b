@@ -1,19 +1,31 @@
-# Drafts — What Your Phone Battery Really Thinks of You
+# Working notes
 
-Brief: One line in the voice of a phone battery at its last 3%, 25 words or fewer (1–200 characters), with one specific everyday detail.
+## Chosen entry
 
-| # | Candidate line | Score | Verdict |
-|---|---|---|---|
-| 1 | I'm at 3% and you're using my flashlight to look for the charger you left in another room. | 8/10 | Excellent specific detail; a close second. |
-| 2 | Three percent left, and you just opened the camera to film me dying in 4K. | 7/10 | Funny, but 4K filming-your-battery is a known gag. |
-| 3 | I'm at 3%, you've ignored four low-battery warnings, and somehow I'm the unreliable one. | 7/10 | Clean deadpan blame-flip, less specific detail. |
-| 4 | At 3% I have seen you refresh the same app eleven times like it owed you money. | 6/10 | Vivid, but the app-refresh beat is familiar. |
-| 5 | I'm dying at 3% while you screenshot a recipe you'll never cook. Noted. | 7/10 | Specific and dry; recipe screenshot narrows the audience. |
-| 6 | Three percent, and you're on speakerphone in a grocery store telling someone you'll call them back. | 6/10 | Everyday detail is there, punch is diffuse. |
-| 7 | I'm at 3%, and you're still watching a 47-minute video about why your phone battery dies so fast. | 9/10 | WINNER: deadpan, self-incriminating, and the 47-minute detail makes it feel witnessed, not invented. |
+> Three percent left and fading: skip the sunset video, hero — find me a charger before I blink out.
 
-## Why the winner won
+- Length: 98 characters
+- Word count: 19
+- Voice: the handset itself, tired but still teasing its owner
+- Everyday detail: filming a sunset while the battery is nearly empty
 
-WINNER: deadpan, self-incriminating, and the 47-minute detail makes it feel witnessed, not invented. Final line (97 characters, 18 words):
+## Why this version
 
-> I'm at 3%, and you're still watching a 47-minute video about why your phone battery dies so fast.
+The joke lands in one breath: a nearly empty battery, an owner distracted
+by filming, and a rescue request framed like a tiny heroic mission. Calling
+the owner "hero" keeps the tone playful instead of scolding, while "blink
+out" gives the phone a clear, visual way of switching off.
+
+## Earlier attempts from this pass
+
+- A quieter plea asking the owner to stop filming sunsets and hunt for any
+  available charger. Clear, but flatter.
+- A version leaning on dramatic last words. Funny, though it spent too many
+  words setting up the punchline.
+
+## Checks
+
+- Single line, comfortably inside the 1–200 character limit.
+- Under the 25-word ceiling.
+- `python3 main.py` prints the entry and writes `entry.txt`.
+- `python3 test_entry.py` passes.
